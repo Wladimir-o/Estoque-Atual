@@ -1,0 +1,47 @@
+/.env
+/vendor/
+/node_modules/
+/public/hot
+/public/storage
+/storage/*.key
+/homestead.yaml
+/Homestead.json
+/.idea/
+/.vscode/
+/.history/
+/.phpunit.result.cache
+/.phpunit.cache
+/npm-debug.log
+/yarn-error.log
+/.sass-cache/
+/.cache
+/build/
+composer.lock
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env.backup
+.env.local
+.env.testing
+.env.production
+/.phpunit.result.cache
+/.vagrant/
+/.DS_Store
+
+# Laravel storage and compiled views
+storage/framework/
+storage/logs/
+bootstrap/cache/
+
+# Ignore IDE and OS files
+Thumbs.db
+ehthumbs.db
+Icon?
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Ignore uploaded files
+/public/uploads/
