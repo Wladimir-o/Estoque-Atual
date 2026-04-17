@@ -5,7 +5,7 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreUpdatecamposCustomizados;
 use App\Models\CamposCustomizados ;
-use App\Models\Agravo ;
+use App\Models\Agravo;
 //use App\Models\camposCustomizados Photo;
 use Illuminate\Http\Request;
 
@@ -23,19 +23,20 @@ class CamposCustomizadosController extends Controller
     public function index() 
     {   
         $camposCustomizados = CamposCustomizados::join('agravos', 'campos_customizados.id_agravo', '=', 'agravos.id')
-        ->select('agravos.title', 'campos_customizados.*')
-       // ->select('agravos.title')
-        ->paginate();
-       
-        return view('admin.pages.camposCustomizados.index', compact('camposCustomizados'));
+            ->select('agravos.title', 'campos_customizados.*')
+            ->paginate();
+
+        $filters = ['filter' => ''];
+        return view('admin.pages.camposCustomizados.index', compact('camposCustomizados', 'filters'));
     }
 
     public function search (Request $request){
 
+        $filter = $request->filter;
         $camposCustomizados = CamposCustomizados::join('agravos', 'campos_customizados.id_agravo', '=', 'agravos.id')
-        ->select('agravos.title', 'campos_customizados.*')
-        ->where('agravos.title', 'LIKE',  '%'.$request->filter.'%')
-        ->paginate();
+            ->select('agravos.title', 'campos_customizados.*')
+            ->where('agravos.title', 'LIKE', '%'.$filter.'%')
+            ->paginate();
 
 
       
@@ -43,13 +44,13 @@ class CamposCustomizadosController extends Controller
 
     // $camposCustomizados =  $this->repository->where('id_agravo', '',  '%'.$request->filter.'%')->paginate();
 
-    return view('admin.pages.camposCustomizados.index', compact('camposCustomizados'));
+        $filters = ['filter' => $filter];
+        return view('admin.pages.camposCustomizados.index', compact('camposCustomizados', 'filters'));
  }
 
     public function create()
     {   
         $agravos = Agravo::where('ativo', 1)->get();
-        //dd($agravos);
         return view('admin.pages.camposCustomizados.create', compact('agravos'));
     }
 
@@ -58,8 +59,7 @@ class CamposCustomizadosController extends Controller
     {
         $data = $request->all();
         // $data['author_id'] = auth()->user()->id;
-         $camposCustomizados = $this->repository->create($data);
-dd($data);
+        $camposCustomizados = $this->repository->create($data);
     	//$data = $request->all();
        // dd($data);
        // $data['author_id'] = auth()->user()->id;
@@ -83,24 +83,29 @@ dd($data);
 
    
     {
-        
-       $camposCustomizados = $this->repository->find($id);
-      
-       return view('admin.pages.camposCustomizados.show', compact('camposCustomizados'));
+        $camposCustomizados = CamposCustomizados::join('agravos', 'campos_customizados.id_agravo', '=', 'agravos.id')
+            ->select('agravos.title', 'campos_customizados.*')
+            ->where('campos_customizados.id', $id)
+            ->first();
+
+        if (!$camposCustomizados) {
+            return redirect()->back();
+        }
+
+        return view('admin.pages.camposCustomizados.show', compact('camposCustomizados'));
     }
 
 
     public function edit($id)
     
     {
-          //dd($id);
         $camposCustomizado = $this->repository->find($id);
+        if (!$camposCustomizado) {
+            return redirect()->back();
+        }
         $agravos = Agravo::where('ativo', 1)->get();
 
-
-
-
-        return view('admin.pages.camposCustomizados.edit', compact('camposCustomizado'), compact('agravos'));    
+        return view('admin.pages.camposCustomizados.edit', compact('camposCustomizado', 'agravos'));
     }
 
 
@@ -113,10 +118,9 @@ dd($data);
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request)
+        public function update(Request $request, $id)
     {  
-
-         if (!$camposCustomizados = $this->repository->find($request->id)) {
+            if (!$camposCustomizados = $this->repository->find($id)) {
             return redirect()->back();
         }
 
@@ -124,7 +128,7 @@ dd($data);
          $camposCustomizados->update($request->all());
 
        
-         return redirect()->route('camposCustomizados.show', $camposCustomizados->id);
+            return redirect()->route('camposCustomizados.show', $camposCustomizados->id);
     }
 
     /**

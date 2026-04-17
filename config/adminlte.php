@@ -1,13 +1,3 @@
-<!DOCTYPE html>
-
-<style>
-  .formularios-menu-items{
-    color: orange !important;
-  }
-</style>
-
-<html lang="pt-BR">
-
 <?php
 
 return [
@@ -26,7 +16,7 @@ return [
     |
     */
 
-    'title' => 'Inventário Ses Pe',
+    'title' => 'StockLite',
     'title_prefix' => '',
     'title_postfix' => '',
 
@@ -57,7 +47,7 @@ return [
     |
     */
 
-    'logo' => '<b>Inventário-Ses-Pe</b>',
+    'logo' => '<b>StockLite</b>',
     'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,
@@ -285,7 +275,7 @@ return [
         [
               
             'text'        => 'Movimentação',
-            'url'         => 'admin/campos_customizados',
+            'url'         => 'admin/movimentacoes',
            'icon'        => 'fas fa-newspaper',
             'label_color' => 'success',
             'can'         => 'MOVIMENTAÇÃO',
@@ -305,12 +295,20 @@ return [
 
             
             'text'        => 'Produtos',
-            'url'         => 'admin/noticias',
+            'url'         => 'admin/produtos',
             'icon'        => 'fas fa-newspaper',
             'label_color' => 'success',
             'can'         => 'noticias',
           
             
+        ],
+
+        [
+            'text'        => 'Setor/ Unidade',
+            'url'         => 'admin/unidades',
+            'icon'        => 'fas fa-building',
+            'label_color' => 'success',
+            'can'         => 'noticias',
         ],
       
         [
@@ -325,14 +323,23 @@ return [
         ],
 
         [
-              
-            'text'        => 'Relatório',
-            'url'         => 'admin/Relatório',
-           'icon'         => 'fas fa-newspaper',
+            'text'        => 'Relatorios',
+            'url'         => 'admin/relatorios',
+            'icon'        => 'fas fa-chart-bar',
             'color'       => 'black',
-            'can'         => 'Relatório',
-            
-            
+            'can'         => 'Relatorio',
+            'submenu'     => [
+                [
+                    'text' => 'Movimentacoes',
+                    'url'  => 'admin/relatorios/movimentacoes',
+                    'icon' => 'fas fa-exchange-alt',
+                ],
+                [
+                    'text' => 'Produtos por Unidade',
+                    'url'  => 'admin/relatorios/produtos-por-unidade',
+                    'icon' => 'fas fa-building',
+                ],
+            ],
         ],
 
 

@@ -15,7 +15,7 @@ class CamposCustomizados extends Model
         'nome_campo',
         'obrigatorio',
         'tipo_do_campo',
-        'opcoes_resposta',    
+        'opcoes_resposta',
     ];
 
     

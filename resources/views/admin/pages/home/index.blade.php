@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 
-@section('title', 'Usuários')
+@section('title', 'Dashboard')
 
 @section('content_header')
 <ol class="breadcrumb">
@@ -16,14 +16,14 @@
       <div class="card-header">
         <h3 class="card-title">
           <i class="fas fa-bullhorn"></i>
-          Bem vindo Ao Inventário-Ses-Pe
+          Bem vindo Ao Sistema de Estoque StockLite
         </h3>
       </div>
       <!-- /.card-header -->
       <div class="card-body" style="display: none;">
         <div class="callout callout-info">
           <h5>
-<p>Administração  Inventário Ses Pe</p></h5>
+<p>Administração StockLite</p></h5>
         </div>
 
       </div>
@@ -32,45 +32,53 @@
     <!-- /.card -->
   </div>
 </div>
-<h1> Dashboard  Inventário Ses-Pe </h1><br>
+
+<div class="row justify-content-end">
+  <div class="col-md-4">
+    <form action="{{ route('admin.index') }}" method="GET">
+      <div class="form-group">
+        <label for="view">Visualização</label>
+        <select name="view" id="view" class="form-control" onchange="this.form.submit()">
+          <option value="movimentacoes" {{ $viewMode === 'movimentacoes' ? 'selected' : '' }}>Movimentações</option>
+          <option value="produtos" {{ $viewMode === 'produtos' ? 'selected' : '' }}>Produtos</option>
+        </select>
+      </div>
+    </form>
+  </div>
+</div>
 
 
 
 </div>
 <div class="row">
 
-  <?php
-  $color[0] = "info";
-  $color[1] = "success";
-  $color[2] = "warning";
-  $color[3] = "danger";
-  //$color[4] = "dark";
-  $cont = 0;
+  @php
+    $colors = ['info', 'success', 'warning', 'danger', 'secondary', 'primary'];
+    $cont = 0;
+  @endphp
 
-  foreach ($qtd_agravos as $value) {
-    if ($cont >= 4) {
-      continue;
-    }
-  ?>
+  @php
+    $items = $viewMode === 'produtos' ? $qtd_produtos : $qtd_unidades;
+  @endphp
+
+  @foreach ($items as $value)
+    @php
+      $color = $colors[$cont % count($colors)];
+      $cont++;
+    @endphp
     <div class="col-lg-3 col-12">
-
-      <div class="small-box bg-{{$color[$cont]}}">
+      <div class="small-box bg-{{ $color }}">
         <div class="inner">
-
-          <p>{{ $value->title }}</p>
+          <p>{{ $value->nome }}</p>
           <h3>{{ $value->total }}</h3>
-
-
         </div>
         <div class="icon">
           <i class="ion ion-bag"></i>
         </div>
-        <a href="lista_resposta/{{$value->title}}" class="small-box-footer">Lista de Respostas <i class="fas fa-arrow-circle-right"></i></a>
+        <a href="{{ route('relatorios.movimentacoes') }}" class="small-box-footer">Visualizar movimentacao <i class="fas fa-arrow-circle-right"></i></a>
       </div>
     </div>
-
-  <?php $cont++;
-  } ?>
+  @endforeach
 
 
 </div>
@@ -103,13 +111,15 @@
     var donutData = {
 
       labels: [
-        <?php foreach ($qtd_agravos as $value) {  ?> '{{$value->title}}',
-        <?php }  ?>
+        @foreach ($items as $value)
+          '{{ $value->nome }}',
+        @endforeach
       ],
       datasets: [{
         data: [
-          <?php foreach ($qtd_agravos as $value) {  ?> '{{$value->total}}',
-          <?php }  ?>
+          @foreach ($items as $value)
+            '{{ $value->total }}',
+          @endforeach
         ],
         backgroundColor: ['#17a2b8', '#28a745', '#ffc107', '#dc3545', '#343a40', '#6c757d'],
       }]

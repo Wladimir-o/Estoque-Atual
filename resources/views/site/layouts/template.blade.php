@@ -42,7 +42,7 @@
 		<meta name="keywords" content="governo,estado de pernambuco,pe,gov,gov pe, perícias médicas, sassepe, hse, hospital dos servidores, irh" />
 		<meta name="description" content="Mais do que você imagina." />
 
-		<title> Inventário Ses</title>
+		<title> StockLite</title>
 
 		<link href="/templates/govpe/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
 		<link href="{{ asset('site/css/template.css') }}" rel="stylesheet" type="text/css" />

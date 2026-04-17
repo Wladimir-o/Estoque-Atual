@@ -93,6 +93,39 @@ Route::group(['middleware' => ['auth']], function () {
     Route::POST('admin/agravos/update/{id}', [App\Http\Controllers\admin\AgravosController::class, 'update'])->name('agravos.update');
     Route::get('admin/agravos/destroy/{id}', [App\Http\Controllers\admin\AgravosController::class, 'destroy'])->name('agravo.destroy');
 
+    // Produtos
+    Route::get('admin/produtos', [App\Http\Controllers\admin\ProdutosController::class, 'index'])->name('admin.produtos');
+    Route::get('admin/produtos/create', [App\Http\Controllers\admin\ProdutosController::class, 'create'])->name('produtos.create');
+    Route::POST('admin/produtos/create', [App\Http\Controllers\admin\ProdutosController::class, 'store'])->name('produtos.store');
+    Route::get('admin/produtos/show/{id}', [App\Http\Controllers\admin\ProdutosController::class, 'show'])->name('produtos.show');
+    Route::get('admin/produtos/edit/{id}', [App\Http\Controllers\admin\ProdutosController::class, 'edit'])->name('produtos.edit');
+    Route::POST('admin/produtos/update/{id}', [App\Http\Controllers\admin\ProdutosController::class, 'update'])->name('produtos.update');
+    Route::get('admin/produtos/destroy/{id}', [App\Http\Controllers\admin\ProdutosController::class, 'destroy'])->name('produtos.destroy');
+
+    // Unidades
+    Route::get('admin/unidades', [App\Http\Controllers\admin\UnidadesController::class, 'index'])->name('admin.unidades');
+    Route::get('admin/unidades/create', [App\Http\Controllers\admin\UnidadesController::class, 'create'])->name('unidades.create');
+    Route::POST('admin/unidades/create', [App\Http\Controllers\admin\UnidadesController::class, 'store'])->name('unidades.store');
+    Route::get('admin/unidades/show/{id}', [App\Http\Controllers\admin\UnidadesController::class, 'show'])->name('unidades.show');
+    Route::get('admin/unidades/edit/{id}', [App\Http\Controllers\admin\UnidadesController::class, 'edit'])->name('unidades.edit');
+    Route::POST('admin/unidades/update/{id}', [App\Http\Controllers\admin\UnidadesController::class, 'update'])->name('unidades.update');
+    Route::get('admin/unidades/destroy/{id}', [App\Http\Controllers\admin\UnidadesController::class, 'destroy'])->name('unidades.destroy');
+
+    // Movimentacoes
+    Route::get('admin/movimentacoes', [App\Http\Controllers\admin\MovimentacoesController::class, 'index'])->name('admin.movimentacoes');
+    Route::get('admin/movimentacoes/create', [App\Http\Controllers\admin\MovimentacoesController::class, 'create'])->name('movimentacoes.create');
+    Route::POST('admin/movimentacoes/create', [App\Http\Controllers\admin\MovimentacoesController::class, 'store'])->name('movimentacoes.store');
+    Route::get('admin/movimentacoes/show/{id}', [App\Http\Controllers\admin\MovimentacoesController::class, 'show'])->name('movimentacoes.show');
+    Route::get('admin/movimentacoes/edit/{id}', [App\Http\Controllers\admin\MovimentacoesController::class, 'edit'])->name('movimentacoes.edit');
+    Route::POST('admin/movimentacoes/update/{id}', [App\Http\Controllers\admin\MovimentacoesController::class, 'update'])->name('movimentacoes.update');
+    Route::get('admin/movimentacoes/destroy/{id}', [App\Http\Controllers\admin\MovimentacoesController::class, 'destroy'])->name('movimentacoes.destroy');
+
+    // Relatorios
+    Route::get('admin/relatorios', [App\Http\Controllers\admin\RelatoriosController::class, 'index'])->name('admin.relatorios');
+    Route::get('admin/relatorios/movimentacoes', [App\Http\Controllers\admin\RelatoriosController::class, 'movimentacoes'])->name('relatorios.movimentacoes');
+    Route::get('admin/relatorios/movimentacoes/export', [App\Http\Controllers\admin\RelatoriosController::class, 'exportMovimentacoes'])->name('relatorios.movimentacoes.export');
+    Route::get('admin/relatorios/produtos-por-unidade', [App\Http\Controllers\admin\RelatoriosController::class, 'produtosPorUnidade'])->name('relatorios.produtos_unidade');
+
 
     // Campos Customizados
     Route::get('admin/campos_customizados', [App\Http\Controllers\admin\CamposCustomizadosController::class, 'index'])->name('admin.camposCustomizados');

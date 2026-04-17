@@ -8,7 +8,7 @@
     <li class="breadcrumb-item active"><a href="{{ route('admin.camposCustomizados') }}"><strong>Movimentações </strong></a></li>
 </ol>
 
-<h1>Movimentação do Produto<a href="{{ route('camposCustomizados.create') }}" class="btn btn-dark"><i class="fas fa-plus-square"></i></a></h1>
+<h1>Movimentacao do Produto<a href="{{ route('camposCustomizados.create') }}" class="btn btn-dark"><i class="fas fa-plus-square"></i></a></h1>
 
 
 @stop
@@ -28,7 +28,7 @@
     <div class="card-header">
         <form action="{{ route('camposCustomizados.search') }}" method="POST" class="form form-inline">
             @csrf
-            <input type="text" name="filter" placeholder="Filtrar Por Produto" class="form-control" value="{{ $filters['filter'] ?? ''  }}">
+            <input type="text" name="filter" placeholder="Filtrar por categoria" class="form-control" value="{{ $filters['filter'] ?? ''  }}">
             <button type="submit" class="btn btn-dark">Filtrar</button>
         </form>
     </div>
@@ -36,18 +36,17 @@
         <table class="table table-condensed">
             <thead>
                 <tr>
-                    <th> Produto</th>
+                    <th>Categoria</th>
                     <th>Nome Campo</th>
-              <th>Categoria</th>
-              <th>Descrição</th>
-              <th>Ativo</th>
+                    <th>Tipo do Campo</th>
+                    <th>Descricao</th>
+                    <th>Ativo</th>
                     <th width="290">Ações</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($camposCustomizados as $valor)
                 <tr>
-
                     <td>
                         {{ $valor->title }}
                     </td>
@@ -57,16 +56,13 @@
                     <td>
                         {{ $valor->tipo_do_campo }}
                     </td>
-
                     <td>
-                        {{ ($valor->obrigatorio==1) ? "Sim" : "Não" }}
-                    </td>
-
-                    <td style="width: 40%;">
                         {{ $valor->opcoes_resposta }}
                     </td>
+                    <td style="width: 40%;">
+                        {{ $valor->obrigatorio == 1 ? 'Sim' : 'Nao' }}
+                    </td>
                     <td style="width: 5%;">
-
                         <a href="{{ route('camposCustomizados.show', $valor->id) }}" class="btn btn-warning">Detalhes</a>
                     </td>
                 </tr>

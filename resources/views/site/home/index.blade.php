@@ -8,7 +8,7 @@
 				
 				</li>
 				<li>
-				<div style="padding-right: 500px;  margin-left: 200px">  <h1> INVENTÁRIO SES PE </h1>
+				<div style="padding-right: 500px;  margin-left: 200px">  <h1> STOCKLITE </h1>
 				</div>
 							</div>
 						</a>
