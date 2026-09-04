@@ -1,9 +1,9 @@
 @extends('adminlte::page')
 
-@section('title', 'Editar Movimentacao')
+@section('title', 'Editar Movimentação')
 
 @section('content_header')
-    <h1>Editar Movimentacao</h1>
+    <h1>Editar Movimentação</h1>
 @stop
 
 @section('content')
@@ -42,25 +42,31 @@
             </div>
 
             <div class="row">
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <div class="form-group">
                         <label for="tipo">Tipo</label>
                         <select name="tipo" id="tipo" class="form-control" required>
                             <option value="">-- Selecione --</option>
                             <option value="entrada" {{ $movimentacao->tipo === 'entrada' ? 'selected' : '' }}>Entrada</option>
-                            <option value="saida" {{ $movimentacao->tipo === 'saida' ? 'selected' : '' }}>Saida</option>
+                            <option value="saida" {{ $movimentacao->tipo === 'saida' ? 'selected' : '' }}>Saída</option>
                         </select>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <div class="form-group">
-                        <label for="numero_sei">Numero SEI</label>
+                        <label for="quantidade"><strong>Quantidade</strong></label>
+                        <input type="number" name="quantidade" id="quantidade" class="form-control" min="1" step="1" value="{{ $movimentacao->quantidade }}" required>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="numero_sei">Número SEI</label>
                         <input type="text" name="numero_sei" id="numero_sei" class="form-control" value="{{ $movimentacao->numero_sei }}" required>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <div class="form-group">
-                        <label for="descricao">Descricao</label>
+                        <label for="descricao">Descrição</label>
                         <textarea name="descricao" id="descricao" class="form-control" rows="2">{{ $movimentacao->descricao }}</textarea>
                     </div>
                 </div>

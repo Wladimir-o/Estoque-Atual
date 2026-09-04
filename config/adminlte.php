@@ -48,8 +48,8 @@ return [
     */
 
     'logo' => '<b>StockLite</b>',
-    'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
-    'logo_img_class' => 'brand-image img-circle elevation-3',
+    'logo_img' => 'site/img/logo_topo.jpeg',
+    'logo_img_class' => 'brand-image elevation-3',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
     'logo_img_alt' => '__',
@@ -259,7 +259,7 @@ return [
             'classes' => 'formularios-menu-items',
         ],
 
-        ['header' => 'form_setings',
+        ['header' => 'OPERAÇÔES',
       'classes' => 'formularios-menu-items',],
 
          [
@@ -267,7 +267,6 @@ return [
             'url'  => '',
            
             'color' => 'sucess',
-            'can'   => 'formularios',
             'classes' => 'formularios-menu-items',
              ],
 
@@ -278,7 +277,6 @@ return [
             'url'         => 'admin/movimentacoes',
            'icon'        => 'fas fa-newspaper',
             'label_color' => 'success',
-            'can'         => 'MOVIMENTAÇÃO',
             //'classes' => 'formularios-menu-items'
             
             
@@ -288,7 +286,7 @@ return [
      
        
 
-        ['header' => 'cad_setings'],
+        ['header' => 'CADASTROS'],
 
       
         [
@@ -298,7 +296,6 @@ return [
             'url'         => 'admin/produtos',
             'icon'        => 'fas fa-newspaper',
             'label_color' => 'success',
-            'can'         => 'noticias',
           
             
         ],
@@ -308,7 +305,6 @@ return [
             'url'         => 'admin/unidades',
             'icon'        => 'fas fa-building',
             'label_color' => 'success',
-            'can'         => 'noticias',
         ],
       
         [
@@ -317,20 +313,19 @@ return [
             'url'         => 'admin/categorias',
            'icon'         => 'fas fa-newspaper',
             'color'       => 'black',
-            'can'         => 'noticias',
             
             
         ],
 
         [
-            'text'        => 'Relatorios',
+            'text'        => 'Relatórios',
             'url'         => 'admin/relatorios',
             'icon'        => 'fas fa-chart-bar',
             'color'       => 'black',
             'can'         => 'Relatorio',
             'submenu'     => [
                 [
-                    'text' => 'Movimentacoes',
+                    'text' => 'Movimentações',
                     'url'  => 'admin/relatorios/movimentacoes',
                     'icon' => 'fas fa-exchange-alt',
                 ],
@@ -338,6 +333,11 @@ return [
                     'text' => 'Produtos por Unidade',
                     'url'  => 'admin/relatorios/produtos-por-unidade',
                     'icon' => 'fas fa-building',
+                ],
+                [
+                    'text' => 'Entradas e Saídas por Produto',
+                    'url'  => 'admin/relatorios/entradas-saidas-produto',
+                    'icon' => 'fas fa-exchange-alt',
                 ],
             ],
         ],
@@ -351,19 +351,9 @@ return [
             'can'         => 'usuarios',
         ],
         
-        ['header' => 'account_settings'],
+       
 
-        [
-            'text' => 'profile',
-            'url'  => 'admin/settings',
-            'icon' => 'fas fa-fw fa-user',
-        ],
-        [
-            'text' => 'change_password',
-            'url'  => 'admin/settings',
-            'icon' => 'fas fa-fw fa-lock',
-            
-        ],
+        
 
    
     ],

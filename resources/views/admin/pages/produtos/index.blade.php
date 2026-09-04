@@ -28,9 +28,9 @@
                 <tr>
                     <th>Categoria</th>
                     <th>Nome</th>
-                    <th>Numero Tombamento</th>
-                    <th>Descricao</th>
-                    <th width="200">Acoes</th>
+                    <th>Número Tombamento</th>
+                    <th>Descrição</th>
+                    <th width="170" style="text-align: center;">Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -40,9 +40,10 @@
                         <td>{{ $produto->nome }}</td>
                         <td>{{ $produto->numero_tombamento }}</td>
                         <td>{{ $produto->descricao }}</td>
-                        <td>
-                            <a href="{{ route('produtos.show', $produto->id) }}" class="btn btn-info">Visualizar</a>
-                            <a href="{{ route('produtos.edit', $produto->id) }}" class="btn btn-warning">Editar</a>
+                        <td style="text-align: center; white-space: nowrap;">
+                            <a href="{{ route('produtos.show', $produto->id) }}" class="btn btn-sm btn-info">Visualizar</a>
+                            <a href="{{ route('produtos.edit', $produto->id) }}" class="btn btn-sm btn-warning">Editar</a>
+                            <a href="{{ route('produtos.destroy', $produto->id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza que deseja excluir este produto? Essa ação não poderá ser desfeita.')">Excluir</a>
                         </td>
                     </tr>
                 @endforeach

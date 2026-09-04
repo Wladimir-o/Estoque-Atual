@@ -18,7 +18,7 @@ Route::post('notifique/contato', [App\Http\Controllers\Site\ContatoController::c
 Route::get('notifique/contato', [App\Http\Controllers\Site\ContatoController::class, 'contato'])->name('notifique.contato');
 Route::any('contato/detalhes/{id}', [App\Http\Controllers\Site\ContatoController::class, 'interna_contato'])->name('interna_contato');
 Route::any('notifique/deteccao', [App\Http\Controllers\Site\DeteccaoController::class, 'deteccao'])->name('notifique.deteccao');
-Route::get('/',  [App\Http\Controllers\site\HomeController::class, 'index'])->name('index');
+Route::get('/',  [App\Http\Controllers\Site\HomeController::class, 'index'])->name('index');
 Route::any('notifique/formulario_srag', [App\Http\Controllers\Site\FormularioSragController::class, 'index'])->name('notifique_formulario_srag');
 Route::POST('notifique/formulario/cadastrar', [App\Http\Controllers\Site\FormularioSragController::class, 'cadastrar'])->name('notifique_formulario_srag_cadastrar');
 Route::POST('notifique/formulario-dinamico/cadastrar', [App\Http\Controllers\Site\FormularioController::class, 'cadastrar'])->name('notifique_formulario_dinamico_cadastrar'); // dinamico, mais novo
@@ -120,11 +120,14 @@ Route::group(['middleware' => ['auth']], function () {
     Route::POST('admin/movimentacoes/update/{id}', [App\Http\Controllers\admin\MovimentacoesController::class, 'update'])->name('movimentacoes.update');
     Route::get('admin/movimentacoes/destroy/{id}', [App\Http\Controllers\admin\MovimentacoesController::class, 'destroy'])->name('movimentacoes.destroy');
 
-    // Relatorios
-    Route::get('admin/relatorios', [App\Http\Controllers\admin\RelatoriosController::class, 'index'])->name('admin.relatorios');
-    Route::get('admin/relatorios/movimentacoes', [App\Http\Controllers\admin\RelatoriosController::class, 'movimentacoes'])->name('relatorios.movimentacoes');
-    Route::get('admin/relatorios/movimentacoes/export', [App\Http\Controllers\admin\RelatoriosController::class, 'exportMovimentacoes'])->name('relatorios.movimentacoes.export');
-    Route::get('admin/relatorios/produtos-por-unidade', [App\Http\Controllers\admin\RelatoriosController::class, 'produtosPorUnidade'])->name('relatorios.produtos_unidade');
+    // Relatorios (apenas Administradores)
+    Route::middleware('admin.only')->group(function () {
+        Route::get('admin/relatorios', [App\Http\Controllers\admin\RelatoriosController::class, 'index'])->name('admin.relatorios');
+        Route::get('admin/relatorios/movimentacoes', [App\Http\Controllers\admin\RelatoriosController::class, 'movimentacoes'])->name('relatorios.movimentacoes');
+        Route::get('admin/relatorios/movimentacoes/export', [App\Http\Controllers\admin\RelatoriosController::class, 'exportMovimentacoes'])->name('relatorios.movimentacoes.export');
+        Route::get('admin/relatorios/produtos-por-unidade', [App\Http\Controllers\admin\RelatoriosController::class, 'produtosPorUnidade'])->name('relatorios.produtos_unidade');
+        Route::get('admin/relatorios/entradas-saidas-produto', [App\Http\Controllers\admin\RelatoriosController::class, 'entradasSaidasPorProduto'])->name('relatorios.entradas_saidas_produto');
+    });
 
 
     // Campos Customizados
@@ -154,12 +157,14 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('admin/lista_respostas/destroy/{id}', [App\Http\Controllers\admin\ListaRespostasController::class, 'destroy'])->name('lista_respostas.destroy');
 
 
-    // User
-    Route::get('admin/users', [App\Http\Controllers\admin\UsersController::class, 'index'])->name('admin.users');
-    Route::get('admin/users/create', [App\Http\Controllers\admin\UsersController::class, 'create'])->name('users.create');
-    Route::POST('admin/users/create', [App\Http\Controllers\admin\UsersController::class, 'store'])->name('users.store');
-    Route::any('users/search', 'UserController@search')->name('users.search');
-    Route::get('admin/users/edit', [App\Http\Controllers\admin\UsersController::class, 'edit'])->name('users.edit');
+    // User (apenas Administradores)
+    Route::middleware('admin.only')->group(function () {
+        Route::get('admin/users', [App\Http\Controllers\admin\UsersController::class, 'index'])->name('admin.users');
+        Route::get('admin/users/create', [App\Http\Controllers\admin\UsersController::class, 'create'])->name('users.create');
+        Route::POST('admin/users/create', [App\Http\Controllers\admin\UsersController::class, 'store'])->name('users.store');
+        Route::any('users/search', 'UserController@search')->name('users.search');
+        Route::get('admin/users/edit', [App\Http\Controllers\admin\UsersController::class, 'edit'])->name('users.edit');
+    });
 
     //Permission x user
     Route::get('users/{id}/role/{idRole}/detach', [App\Http\Controllers\admin\ACL\RoleUserController::class, 'detachRoleUser'])->name('users.role.detach');

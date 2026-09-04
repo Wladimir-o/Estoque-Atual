@@ -28,17 +28,18 @@
                 <tr>
                     <th>Nome</th>
                     <th>Ativo</th>
-                    <th width="200">Acoes</th>
+                    <th width="170" style="text-align: center;">Ações</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach ($unidades as $unidade)
                     <tr>
                         <td>{{ $unidade->nome }}</td>
-                        <td>{{ $unidade->ativo == 1 ? 'Sim' : 'Nao' }}</td>
-                        <td>
-                            <a href="{{ route('unidades.show', $unidade->id) }}" class="btn btn-info">Visualizar</a>
-                            <a href="{{ route('unidades.edit', $unidade->id) }}" class="btn btn-warning">Editar</a>
+                        <td>{{ $unidade->ativo == 1 ? 'Sim' : 'Não' }}</td>
+                        <td style="text-align: center; white-space: nowrap;">
+                            <a href="{{ route('unidades.show', $unidade->id) }}" class="btn btn-sm btn-info">Visualizar</a>
+                            <a href="{{ route('unidades.edit', $unidade->id) }}" class="btn btn-sm btn-warning">Editar</a>
+                            <a href="{{ route('unidades.destroy', $unidade->id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza que deseja excluir esta unidade? Essa ação não poderá ser desfeita.')">Excluir</a>
                         </td>
                     </tr>
                 @endforeach

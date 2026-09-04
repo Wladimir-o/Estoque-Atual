@@ -28,6 +28,13 @@
                     <input type="password" name="password" required class="form-control" placeholder="senha:">
                 </div>
                 <div class="form-group">
+                    <label>Tipo de Usuário:</label>
+                    <select name="tipo" class="form-control" required>
+                        <option value="administrador">Administrador</option>
+                        <option value="operador">Operador</option>
+                    </select>
+                </div>
+                <div class="form-group">
                     <button type="submit" class="btn btn-dark">Enviar</button>
                 </div>
 	   		</form>

@@ -10,6 +10,13 @@
 
 @section('content')
 
+@if(session('error'))
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-ban mr-1"></i> {{ session('error') }}
+        <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+    </div>
+@endif
+
 <div class="row">
   <div class="col-md-12">
     <div class="card card-default">
@@ -75,7 +82,7 @@
         <div class="icon">
           <i class="ion ion-bag"></i>
         </div>
-        <a href="{{ route('relatorios.movimentacoes') }}" class="small-box-footer">Visualizar movimentacao <i class="fas fa-arrow-circle-right"></i></a>
+        <a href="{{ route('relatorios.movimentacoes') }}" class="small-box-footer">Visualizar movimentação <i class="fas fa-arrow-circle-right"></i></a>
       </div>
     </div>
   @endforeach

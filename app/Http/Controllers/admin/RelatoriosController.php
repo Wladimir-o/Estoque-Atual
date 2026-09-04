@@ -236,4 +236,48 @@ class RelatoriosController extends Controller
 
         return view('admin.pages.relatorios.produtos_unidade', compact('totais', 'produtosPorUnidade', 'emitidoEm', 'filters', 'unidades', 'produtos'));
     }
+
+    public function entradasSaidasPorProduto(Request $request)
+    {
+        $filters = [
+            'data_inicio' => $request->input('data_inicio'),
+            'data_fim' => $request->input('data_fim'),
+            'id_produto' => $request->input('id_produto'),
+            'tipo' => $request->input('tipo'),
+        ];
+
+        $produtos = Produto::orderBy('nome')->get();
+
+        $movimentacoes = collect();
+        $totalEntradas = 0;
+        $totalSaidas = 0;
+
+        if (!empty($filters['id_produto'])) {
+            $query = Movimentacao::with(['unidade', 'user'])
+                ->where('id_produto', $filters['id_produto'])
+                ->orderBy('created_at', 'asc');
+
+            if (!empty($filters['data_inicio'])) {
+                $inicio = Carbon::parse($filters['data_inicio'])->startOfDay();
+                $query->where('created_at', '>=', $inicio);
+            }
+
+            if (!empty($filters['data_fim'])) {
+                $fim = Carbon::parse($filters['data_fim'])->endOfDay();
+                $query->where('created_at', '<=', $fim);
+            }
+
+            if (!empty($filters['tipo'])) {
+                $query->where('tipo', $filters['tipo']);
+            }
+
+            $movimentacoes = $query->get();
+            $totalEntradas = $movimentacoes->where('tipo', 'entrada')->sum('quantidade');
+            $totalSaidas = $movimentacoes->where('tipo', 'saida')->sum('quantidade');
+        }
+
+        $emitidoEm = now();
+
+        return view('admin.pages.relatorios.entradas_saidas_produto', compact('movimentacoes', 'totalEntradas', 'totalSaidas', 'emitidoEm', 'filters', 'produtos'));
+    }
 }

@@ -3,7 +3,7 @@
 @section('title', 'Editar Campos Customizados')
 
 @section('content_header')
-    <h1>Movimentacao do Produto</h1>
+    <h1>Movimentação do Produto</h1>
 @stop
 
 @section('content')
@@ -55,7 +55,7 @@
                             <input type="radio" name="obrigatorio" id="ativo_sim" value="1" {{ $camposCustomizado->obrigatorio == 1 ? 'checked' : '' }}>
                             <label class="text-bold" for="ativo_sim">Sim</label>
                             <input type="radio" name="obrigatorio" id="ativo_nao" value="0" {{ $camposCustomizado->obrigatorio == 0 ? 'checked' : '' }}>
-                            <label for="ativo_nao">Nao</label>
+                            <label for="ativo_nao">Não</label>
                         </div>
                     </div>
                 </div>

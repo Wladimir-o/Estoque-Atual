@@ -48,7 +48,7 @@
               <th>Categoria </th>
               <th>N.Serie </th>
               <th>Tag</th>--}} 
-                    <th width="90" style="text-align: center;">Ações</th>
+                    <th width="120" style="text-align: center;">Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -70,9 +70,9 @@
                     <td>
                         {{ $noticia->description }}
                     </td>
-                    <td style="width: 50px; text-align: center;">
-                        <a href="{{ route('noticia.show', $noticia->id) }}" class="btn btn-info">Visualizar</a>
-                        <a href="{{ route('noticia.edit', $noticia->id) }}" class="btn btn-warning"><i class="fas fa- exclamation-circle" style="width: 10px;"></i>Editar</a>
+                    <td style="text-align: center; white-space: nowrap;">
+                        <a href="{{ route('noticia.show', $noticia->id) }}" class="btn btn-sm btn-info">Visualizar</a>
+                        <a href="{{ route('noticia.edit', $noticia->id) }}" class="btn btn-sm btn-warning">Editar</a>
                     </td>    
     </div>
 

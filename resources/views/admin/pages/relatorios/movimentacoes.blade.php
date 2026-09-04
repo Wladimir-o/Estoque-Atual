@@ -1,15 +1,15 @@
 @extends('adminlte::page')
 
-@section('title', 'Relatorio de Movimentacoes')
+@section('title', 'Relatório de Movimentações')
 
 @section('content_header')
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="{{ route('admin.index') }}">Home</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('admin.relatorios') }}">Relatorios</a></li>
-        <li class="breadcrumb-item active"><strong>Movimentacoes</strong></li>
+        <li class="breadcrumb-item"><a href="{{ route('admin.relatorios') }}">Relatórios</a></li>
+        <li class="breadcrumb-item active"><strong>Movimentações</strong></li>
     </ol>
 
-    <h1>Relatorio de Movimentacoes</h1>
+    <h1>Relatório de Movimentações</h1>
 @stop
 
 @section('content')
@@ -61,7 +61,7 @@
                         <select name="tipo" id="tipo" class="form-control">
                             <option value="">Todos</option>
                             <option value="entrada" {{ ($filters['tipo'] ?? '') === 'entrada' ? 'selected' : '' }}>Entrada</option>
-                            <option value="saida" {{ ($filters['tipo'] ?? '') === 'saida' ? 'selected' : '' }}>Saida</option>
+                            <option value="saida" {{ ($filters['tipo'] ?? '') === 'saida' ? 'selected' : '' }}>Saída</option>
                         </select>
                     </div>
                 </div>
@@ -82,12 +82,12 @@
         <table class="table table-condensed">
             <thead>
                 <tr>
-                    <th>Data Hora Movimentacao</th>
+                    <th>Data Hora Movimentação</th>
                     <th>Produto</th>
                     <th>Categoria</th>
-                    <th>Numero SEI</th>
+                    <th>Número SEI</th>
                     <th>Tipo</th>
-                    <th>Usuario</th>
+                    <th>Usuário</th>
                 </tr>
             </thead>
             <tbody>

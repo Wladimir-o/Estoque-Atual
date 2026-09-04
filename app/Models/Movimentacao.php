@@ -13,6 +13,7 @@ class Movimentacao extends Model
         'id_produto',
         'id_unidade',
         'tipo',
+        'quantidade',
         'numero_sei',
         'descricao',
         'user_id',

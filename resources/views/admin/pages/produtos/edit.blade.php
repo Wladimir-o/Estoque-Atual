@@ -37,13 +37,13 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="form-group">
-                        <label for="numero_tombamento">Numero Tombamento</label>
+                        <label for="numero_tombamento">Número Tombamento</label>
                         <input type="text" name="numero_tombamento" id="numero_tombamento" class="form-control" value="{{ $produto->numero_tombamento }}" required>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="form-group">
-                        <label for="descricao">Descricao</label>
+                        <label for="descricao">Descrição</label>
                         <textarea name="descricao" id="descricao" class="form-control" rows="3">{{ $produto->descricao }}</textarea>
                     </div>
                 </div>

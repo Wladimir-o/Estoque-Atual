@@ -29,7 +29,7 @@
                 <thead>
                     <tr>
                         <th>Nome</th>
-                        <th width="50">Ações</th>
+                        <th width="140" style="text-align: center;">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -38,8 +38,8 @@
                             <td>
                                 {{ $role->name }}
                             </td>
-                            <td>
-                                <a href="{{ route('users.role.detach', [$user->id, $role->id]) }}" class="btn btn-danger">DESVINCULAR</a>
+                            <td style="text-align: center; white-space: nowrap;">
+                                <a href="{{ route('users.role.detach', [$user->id, $role->id]) }}" class="btn btn-sm btn-danger">DESVINCULAR</a>
                             </td>
                         </tr>
                     @endforeach

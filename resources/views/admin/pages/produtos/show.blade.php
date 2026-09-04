@@ -24,8 +24,8 @@
                         <tr>
                             <th>Categoria</th>
                             <th>Nome</th>
-                            <th>Numero Tombamento</th>
-                            <th>Descricao</th>
+                            <th>Número Tombamento</th>
+                            <th>Descrição</th>
                         </tr>
                     </thead>
                     <tbody>

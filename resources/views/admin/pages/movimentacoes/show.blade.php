@@ -1,17 +1,17 @@
 @extends('adminlte::page')
 
-@section('title', 'Movimentacao')
+@section('title', 'Movimentação')
 
 @section('content_header')
 <div class="row">
     <div class="col-md-12">
         <ol class="breadcrumb float-sm-left">
             <li class="breadcrumb-item"><a href="{{ route('admin.index') }}">Home</a></li>
-            <li class="breadcrumb-item active"><a href="{{ route('admin.movimentacoes') }}"><strong>Movimentacoes</strong></a></li>
+            <li class="breadcrumb-item active"><a href="{{ route('admin.movimentacoes') }}"><strong>Movimentações</strong></a></li>
         </ol>
     </div>
 </div>
-<h1>Movimentacao</h1>
+<h1>Movimentação</h1>
 @stop
 
 @section('content')
@@ -25,8 +25,9 @@
                             <th>Produto</th>
                             <th>Unidade</th>
                             <th>Tipo</th>
-                            <th>Numero SEI</th>
-                            <th>Descricao</th>
+                            <th>Quantidade</th>
+                            <th>Número SEI</th>
+                            <th>Descrição</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -34,6 +35,7 @@
                             <td>{{ $movimentacao->produto ? $movimentacao->produto->nome : '--' }}</td>
                             <td>{{ $movimentacao->unidade ? $movimentacao->unidade->nome : '--' }}</td>
                             <td>{{ $movimentacao->tipo }}</td>
+                            <td>{{ $movimentacao->quantidade }}</td>
                             <td>{{ $movimentacao->numero_sei }}</td>
                             <td>{{ $movimentacao->descricao }}</td>
                         </tr>

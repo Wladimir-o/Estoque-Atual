@@ -8,7 +8,7 @@
     <li class="breadcrumb-item active"><a href="{{ route('admin.camposCustomizados') }}"><strong>Movimentações </strong></a></li>
 </ol>
 
-<h1>Movimentacao do Produto<a href="{{ route('camposCustomizados.create') }}" class="btn btn-dark"><i class="fas fa-plus-square"></i></a></h1>
+<h1>Movimentação do Produto<a href="{{ route('camposCustomizados.create') }}" class="btn btn-dark"><i class="fas fa-plus-square"></i></a></h1>
 
 
 @stop
@@ -39,9 +39,9 @@
                     <th>Categoria</th>
                     <th>Nome Campo</th>
                     <th>Tipo do Campo</th>
-                    <th>Descricao</th>
+                    <th>Descrição</th>
                     <th>Ativo</th>
-                    <th width="290">Ações</th>
+                    <th width="120" style="text-align: center;">Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -60,10 +60,10 @@
                         {{ $valor->opcoes_resposta }}
                     </td>
                     <td style="width: 40%;">
-                        {{ $valor->obrigatorio == 1 ? 'Sim' : 'Nao' }}
+                        {{ $valor->obrigatorio == 1 ? 'Sim' : 'Não' }}
                     </td>
-                    <td style="width: 5%;">
-                        <a href="{{ route('camposCustomizados.show', $valor->id) }}" class="btn btn-warning">Detalhes</a>
+                    <td style="text-align: center; white-space: nowrap;">
+                        <a href="{{ route('camposCustomizados.show', $valor->id) }}" class="btn btn-sm btn-warning">Detalhes</a>
                     </td>
                 </tr>
                 @endforeach

@@ -29,7 +29,7 @@ trait UserACLTrait
 
     public function isAdmin(): bool
     {
-        return in_array($this->email, config('acl.admins'));
+        return $this->tipo === 'administrador' || in_array($this->email, config('acl.admins'));
     }
 
    

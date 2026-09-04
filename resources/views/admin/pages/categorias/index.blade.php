@@ -37,7 +37,7 @@
                     <tr>
                         <th>Título</th>
                         <th>Descrição</th>
-                        <th width="290" style="text-align: center;">Ações</th>
+                        <th width="170" style="text-align: center;">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -50,9 +50,10 @@
                                 {{ $categoria->description }}
                             </td>
                        
-                            <td style="width: 15px; text-align: center;">
-                                <a href="{{ route('categorias.show', $categoria->id) }}" class="btn btn-info">Visualizar</a>
-                                <a href="{{ route('categorias.edit', $categoria->id) }}" class="btn btn-warning"><i class="fas fa- exclamation-circle" style="width: 10px;"></i>Editar</a>
+                            <td style="text-align: center; white-space: nowrap;">
+                                <a href="{{ route('categorias.show', $categoria->id) }}" class="btn btn-sm btn-info">Visualizar</a>
+                                <a href="{{ route('categorias.edit', $categoria->id) }}" class="btn btn-sm btn-warning">Editar</a>
+                                <a href="{{ route('categoria.destroy', $categoria->id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza que deseja excluir esta categoria? Essa ação não poderá ser desfeita.')">Excluir</a>
                             </td>
                         </tr>
                     @endforeach    

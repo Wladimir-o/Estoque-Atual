@@ -38,7 +38,7 @@
                         <th>Título</th>
                         <th width="690">Descrição</th>
                         <th>Ativo</th>
-                        <th width="120">Ações</th>
+                        <th width="120" style="text-align: center;">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -55,8 +55,8 @@
                                 {{ ($agravo->ativo==1) ? "Sim" : "Não" }}
                             </td>
                        
-                            <td style="width: 10px;">
-                                <a href="{{ route('agravos.show', $agravo->id) }}" class="btn btn-warning">Detalhes</a>
+                            <td style="text-align: center; white-space: nowrap;">
+                                <a href="{{ route('agravos.show', $agravo->id) }}" class="btn btn-sm btn-warning">Detalhes</a>
                             </td>
                         </tr>
                     @endforeach    

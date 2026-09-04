@@ -28,7 +28,8 @@
                     <tr>
                         <th>Nome</th>
                         <th>E-mail</th>
-                        <th width="290">Ações</th>
+                        <th>Tipo</th>
+                        <th width="150" style="text-align: center;">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -40,10 +41,15 @@
                              <td>
                                 {{ $user->email }}
                             </td>
-                       
-                            <td style="width: 10px;">
+                            <td>
+                                @if($user->tipo === 'administrador')
+                                    <span class="badge badge-danger">Administrador</span>
+                                @else
+                                    <span class="badge badge-secondary">Operador</span>
+                                @endif
+                            </td>
+                            <td style="text-align: center; white-space: nowrap;">
                                <!-- <a href="{{ route('users.edit', $user->id) }}" class="btn btn-warning">Editar</a>-->
-                                <a href="{{ route('users.roles', $user->id) }}" class="btn btn-info" title="cargos"><i class="fas fa-address-card"> Permissões</i></a>
                             </td>
                         </tr>
                     @endforeach    

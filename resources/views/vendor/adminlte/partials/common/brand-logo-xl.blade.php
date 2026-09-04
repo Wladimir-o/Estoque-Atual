@@ -18,11 +18,13 @@
     {{-- Small brand logo --}}
     <img src="{{ asset(config('adminlte.logo_img', 'vendor/adminlte/dist/img/AdminLTELogo.png')) }}"
          alt="{{ config('adminlte.logo_img_alt', 'AdminLTE') }}"
-         class="{{ config('adminlte.logo_img_class', 'brand-image-xl') }} logo-xs">
+         class="{{ config('adminlte.logo_img_class', 'brand-image-xl') }} logo-xs"
+         style="border-radius: 23%;">
 
     {{-- Large brand logo --}}
     <img src="{{ asset(config('adminlte.logo_img_xl')) }}"
          alt="{{ config('adminlte.logo_img_alt', 'AdminLTE') }}"
-         class="{{ config('adminlte.logo_img_xl_class', 'brand-image-xs') }} logo-xl">
+         class="{{ config('adminlte.logo_img_xl_class', 'brand-image-xs') }} logo-xl"
+         style="border-radius: 23%;">
 
 </a>

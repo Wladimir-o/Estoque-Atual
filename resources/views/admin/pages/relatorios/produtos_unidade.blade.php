@@ -1,15 +1,15 @@
 @extends('adminlte::page')
 
-@section('title', 'Relatorio de Produtos por Unidade')
+@section('title', 'Relatório de Produtos por Unidade')
 
 @section('content_header')
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="{{ route('admin.index') }}">Home</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('admin.relatorios') }}">Relatorios</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('admin.relatorios') }}">Relatórios</a></li>
         <li class="breadcrumb-item active"><strong>Produtos por Unidade</strong></li>
     </ol>
 
-    <h1>Relatorio de Produtos por Unidade</h1>
+    <h1>Relatório de Produtos por Unidade</h1>
 @stop
 
 @section('content')
@@ -61,7 +61,7 @@
                         <select name="tipo" id="tipo" class="form-control">
                             <option value="">Todos</option>
                             <option value="entrada" {{ ($filters['tipo'] ?? '') === 'entrada' ? 'selected' : '' }}>Entrada</option>
-                            <option value="saida" {{ ($filters['tipo'] ?? '') === 'saida' ? 'selected' : '' }}>Saida</option>
+                            <option value="saida" {{ ($filters['tipo'] ?? '') === 'saida' ? 'selected' : '' }}>Saída</option>
                         </select>
                     </div>
                 </div>
@@ -104,7 +104,7 @@
                     <thead>
                         <tr>
                             <th>Produto</th>
-                            <th>Numero Tombamento</th>
+                            <th>Número Tombamento</th>
                         </tr>
                     </thead>
                     <tbody>

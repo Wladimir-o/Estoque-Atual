@@ -29,7 +29,7 @@
                     <tbody>
                         <tr>
                             <td>{{ $unidade->nome }}</td>
-                            <td>{{ $unidade->ativo == 1 ? 'Sim' : 'Nao' }}</td>
+                            <td>{{ $unidade->ativo == 1 ? 'Sim' : 'Não' }}</td>
                         </tr>
                     </tbody>
                 </table>

@@ -1,17 +1,17 @@
 @extends('adminlte::page')
 
-@section('title', 'Movimentacao')
+@section('title', 'Movimentação')
 
 @section('content_header')
 <div class="row">
     <div class="col-md-12">
         <ol class="breadcrumb float-sm-left">
             <li class="breadcrumb-item"><a href="{{ route('admin.index') }}">Home</a></li>
-            <li class="breadcrumb-item active"><a href="{{ route('admin.camposCustomizados') }}"><strong>Movimentacao do Produto</strong></a></li>
+            <li class="breadcrumb-item active"><a href="{{ route('admin.camposCustomizados') }}"><strong>Movimentação do Produto</strong></a></li>
         </ol>
     </div>
 </div>
-<h1>Movimentacao do Produto</h1>
+<h1>Movimentação do Produto</h1>
 @stop
 
 @section('content')
@@ -25,7 +25,7 @@
                             <th>Nome Campo</th>
                             <th>Categoria</th>
                             <th>Tipo do Campo</th>
-                            <th>Descricao</th>
+                            <th>Descrição</th>
                             <th>Ativo</th>
                         </tr>
                     </thead>
@@ -35,7 +35,7 @@
                             <td>{{ $camposCustomizados->title }}</td>
                             <td>{{ $camposCustomizados->tipo_do_campo }}</td>
                             <td>{{ $camposCustomizados->opcoes_resposta }}</td>
-                            <td>{{ $camposCustomizados->obrigatorio == 1 ? 'Sim' : 'Nao' }}</td>
+                            <td>{{ $camposCustomizados->obrigatorio == 1 ? 'Sim' : 'Não' }}</td>
                         </tr>
                     </tbody>
                 </table>

@@ -26,7 +26,7 @@
                             <input type="radio" name="ativo" id="ativo_sim" value="1" checked>
                             <label for="ativo_sim">Sim</label>
                             <input type="radio" name="ativo" id="ativo_nao" value="0">
-                            <label for="ativo_nao">Nao</label>
+                            <label for="ativo_nao">Não</label>
                         </div>
                     </div>
                 </div>
